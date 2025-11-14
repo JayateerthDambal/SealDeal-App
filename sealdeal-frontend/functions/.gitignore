@@ -1,6 +1,7 @@
 # Compiled JavaScript files
 lib/**/*.js
 lib/**/*.js.map
+lib/
 
 # TypeScript v1 declaration files
 typings/
@@ -8,3 +9,12 @@ typings/
 # Node.js dependency directory
 node_modules/
 *.local
+
+.env
+*.env
+.env.local
+.env.*.local
+configreadme.txt
+
+# Firebase
+.firebase/

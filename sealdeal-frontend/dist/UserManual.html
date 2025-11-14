@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SealDeal.ai — User Manual</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            seal: {
+              50: '#fffaf0',
+              100: '#fff3d6',
+              200: '#fde3a8',
+              300: '#fcd34d',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309',
+              800: '#92400e',
+              900: '#78350f'
+            }
+          },
+          boxShadow: {
+            'card': '0 6px 18px rgba(16,24,40,0.06)',
+            'glow-amber': '0 8px 30px rgba(245,158,11,0.12)'
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Navigation item styles */
+    .nav-item { 
+      display: flex; 
+      align-items: center; 
+      gap: 0.75rem; 
+      padding: 0.75rem 1rem; 
+      border-radius: 9999px 0 0 9999px; 
+      transition: all 0.18s ease; 
+      color: #374151; 
+      text-decoration: none; 
+    }
+    .nav-item:hover { 
+      transform: translateX(6px); 
+      color: #7c2d12; 
+      background: rgba(245,158,11,0.06); 
+    }
+    .active-nav { 
+      background: linear-gradient(90deg, rgba(245,158,11,0.12), rgba(255,255,255,0)); 
+      color: #b45309; 
+      font-weight: 600; 
+      box-shadow: 0 4px 18px rgba(245,158,11,0.06); 
+      border-left: 3px solid rgba(245,158,11,0.85); 
+    }
+    
+    /* Fade in animation */
+    .fade-in { 
+      animation: fadeInUp 0.28s ease both; 
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* Manual article typography */
+    .manual-article { 
+      line-height: 1.68; 
+      color: #334155; 
+    }
+    .manual-article h1 {
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: #92400e;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+    .manual-article h2 { 
+      font-size: 1.875rem;
+      color: #92400e; 
+      font-weight: 700; 
+      margin-top: 2rem; 
+      margin-bottom: 1rem;
+      border-bottom: 2px solid #f59e0b;
+      padding-bottom: 0.5rem;
+    }
+    .manual-article h3 { 
+      font-size: 1.5rem;
+      color: #7c2d12; 
+      font-weight: 600; 
+      margin-top: 1.5rem; 
+      margin-bottom: 0.75rem;
+    }
+    .manual-article h4 {
+      font-size: 1.25rem;
+      color: #92400e;
+      font-weight: 600;
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .manual-article p {
+      margin-bottom: 1rem;
+      color: #475569;
+    }
+    .manual-article ul { 
+      margin-left: 1.5rem; 
+      margin-bottom: 1rem;
+      list-style-type: disc;
+    }
+    .manual-article ol {
+      margin-left: 1.5rem;
+      margin-bottom: 1rem;
+      list-style-type: decimal;
+    }
+    .manual-article li { 
+      margin-bottom: 0.5rem;
+      color: #475569;
+    }
+    .manual-article li::marker {
+      color: #f59e0b;
+      font-weight: 700;
+    }
+    .manual-article code {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 0.125rem 0.375rem;
+      border-radius: 0.25rem;
+      font-size: 0.875rem;
+      font-family: 'Courier New', monospace;
+      font-weight: 600;
+    }
+    .manual-article strong {
+      color: #1e293b;
+      font-weight: 600;
+    }
+    
+    /* Colored boxes */
+    .highlight-box {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-left: 4px solid #f59e0b;
+      padding: 1rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      margin: 1.5rem 0;
+    }
+    .warning-box {
+      background: #fef2f2;
+      border-left: 4px solid #ef4444;
+      padding: 1rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      margin: 1.5rem 0;
+    }
+    .info-box {
+      background: #eff6ff;
+      border-left: 4px solid #3b82f6;
+      padding: 1rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      margin: 1.5rem 0;
+    }
+    .step-box {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      margin: 0.75rem 0;
+    }
+    
+    /* Badge */
+    .badge { 
+      background: linear-gradient(90deg, rgba(245,158,11,0.12), rgba(255,255,255,0)); 
+      color: #b45309; 
+      padding: 0.25rem 0.6rem; 
+      border-radius: 999px; 
+      font-weight: 600; 
+      font-size: 0.82rem; 
+    }
+    
+    /* Manual wrapper max width */
+    .manual-wrap { 
+      max-width: 860px; 
+    }
+    
+    /* Search clear button */
+    .search-clear { 
+      display: inline-flex; 
+      align-items: center; 
+      justify-content: center; 
+      width: 34px; 
+      height: 34px; 
+      border-radius: 8px; 
+      cursor: pointer; 
+    }
+  </style>
+</head>
+
+<body class="bg-white text-gray-700 font-sans antialiased">
+
+  <!-- Top bar -->
+  <header class="fixed top-0 left-0 right-0 z-30 bg-white">
+    <div class="max-w-[1400px] mx-auto px-6">
+      <div class="flex items-center gap-4 py-4">
+        <div class="flex items-center gap-3">
+          <!-- logo -->
+          <img src="icon.png" alt="SealDeal Logo" class="h-10 w-10 rounded-md shadow-glow-amber" />
+          <div>
+            <div class="text-xl font-extrabold text-seal-700 leading-tight">SealDeal Manual</div>
+            <div class="text-xs text-gray-400 -mt-1">Interactive user guide • v1.0</div>
+          </div>
+        </div>
+
+        <div class="ml-auto flex items-center gap-3">
+          <div class="hidden md:flex items-center gap-2 bg-seal-50 px-3 py-1 rounded-full border border-seal-100 text-sm text-seal-700 shadow-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 opacity-90" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            <span class="text-xs">Onboarding Tips</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="h-[1px] bg-gradient-to-r from-transparent via-seal-200 to-transparent"></div>
+  </header>
+
+  <!-- Layout: Sidebar + Main -->
+  <div class="pt-20 max-w-[1400px] mx-auto px-6 flex gap-8">
+
+    <!-- Sidebar -->
+    <aside class="w-72 sticky top-28 self-start h-[calc(100vh-6rem)] bg-white border border-gray-100 rounded-xl p-4 shadow-sm overflow-y-auto">
+      <!-- Search -->
+      <div class="mb-3">
+        <label for="manual-search" class="sr-only">Search manual</label>
+        <div class="relative">
+          <input id="manual-search" type="search" placeholder="Search sections..." class="w-full pl-3 pr-10 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-seal-200 text-sm" />
+          <button id="clearSearch" title="Clear" class="search-clear absolute right-1 top-1/2 -translate-y-1/2 bg-white hover:bg-gray-50">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav id="sidebarNav" class="flex flex-col gap-1">
+        <a href="#" class="nav-item active-nav" data-section="welcome">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-seal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+          <span>Welcome</span>
+        </a>
+
+        <a href="#" class="nav-item" data-section="dashboard">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-seal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="#" class="nav-item" data-section="pipeline">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-seal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" /></svg>
+          <span>Deal Pipeline</span>
+        </a>
+
+        <a href="#" class="nav-item" data-section="analysis-page">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-seal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+          <span>Analysis Page</span>
+        </a>
+
+        <a href="#" class="nav-item" data-section="compare">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-seal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+          <span>Compare Deals</span>
+        </a>
+
+        <a href="#" class="nav-item" data-section="market-feed">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-seal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" /></svg>
+          <span>Market Feed</span>
+        </a>
+
+        <a href="#" class="nav-item" data-section="chat-agent">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-seal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
+          <span>Chat Agent</span>
+        </a>
+
+        <a href="#" class="nav-item" data-section="admin">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-seal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+          <span>Admin Panel</span>
+        </a>
+      </nav>
+
+      <!-- footer -->
+      <div class="mt-6 pt-4 border-t border-gray-100 text-xs text-gray-400">
+        © 2025 <span class="text-seal-700 font-semibold">SealDeal.ai</span>
+      </div>
+    </aside>
+
+    <!-- Main content area -->
+    <main class="flex-1 pb-12">
+      <div class="manual-wrap bg-gradient-to-b from-white to-seal-50 p-8 rounded-2xl shadow-card">
+        <div id="sectionHeader" class="mb-6"></div>
+        <article id="manualContent" class="manual-article fade-in"></article>
+      </div>
+
+      <!-- floating scroll to top -->
+      <button id="toTopBtn" class="hidden fixed bottom-8 right-8 bg-seal-500 text-white w-12 h-12 rounded-full shadow-glow-amber hover:scale-105 transition-transform z-40" title="Scroll to top">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 m-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+      </button>
+    </main>
+  </div>
+
+  <script>
+    // Manual content embedded directly
+    const manualContent = {
+        welcome: `
+            <h1 class="text-4xl font-bold text-gray-800 mb-6">Welcome, Analyst.</h1>
+            <p class="text-lg text-gray-600">Welcome to the <strong>SealDeal.ai</strong> operations manual. This comprehensive guide details every feature of your AI-powered deal flow and analysis platform with step-by-step instructions for each workflow.</p>
+            <div class="highlight-box">
+                <p><strong>🎯 Your Workflow:</strong> The app is built on a 5-stage pipeline, from <code>Create Deal</code> to <code>Analyzed</code>. This manual follows that same logical flow. Use the sidebar to navigate to any feature and learn the exact steps to accomplish your tasks.</p>
+            </div>
+            <p>This manual is organized to mirror your actual workflow - start with creating deals, move through processing and analysis, and then leverage advanced features like comparison and market intelligence.</p>
+        `,
+
+        dashboard: `
+            <h2>The Dashboard</h2>
+            <p>The Dashboard is your portfolio's command center. It provides three specialized views of your deal pipeline, each optimized for different tasks.</p>
+            
+            <h3>1. Overview Tab - Portfolio Summary</h3>
+            <p>This tab gives you instant visibility into your entire portfolio's health and status.</p>
+            
+            <h4>Step-by-Step: Accessing Overview</h4>
+            <div class="step-box">
+                <ol>
+                    <li>Log into SealDeal.ai</li>
+                    <li>You'll land on the Dashboard by default</li>
+                    <li>The <strong>Overview</strong> tab is selected automatically</li>
+                    <li>Scroll down to view all metrics cards</li>
+                </ol>
+            </div>
+
+            <h4>Key Metrics Displayed</h4>
+            <ul>
+                <li><strong>Total Deals:</strong> Count of all deals in your pipeline, regardless of status</li>
+                <li><strong>Average ARR:</strong> Calculated only from deals with status <code>5_Analyzed</code> that have ARR data</li>
+                <li><strong>Portfolio Health:</strong> An aggregate score based on AI recommendations:
+                    <ul>
+                        <li><code>Strong</code>: Majority of deals have "Strong Candidate" recommendations</li>
+                        <li><code>Caution</code>: Mixed recommendations across portfolio</li>
+                        <li><code>Pass</code>: Majority show concerning metrics</li>
+                    </ul>
+                </li>
+                <li><strong>Deals by Status:</strong> Breakdown showing how many deals are at each pipeline stage</li>
+            </ul>
+
+            <div class="info-box">
+                <p><strong>💡 Pro Tip:</strong> Check the Overview tab first thing each morning to see which deals need attention (stuck in <code>1_AwaitingUpload</code> or ready for analysis).</p>
+            </div>
+            
+            <h3>2. Analytics Tab - Market Intelligence</h3>
+            <p>This tab answers the question: "How does my pipeline compare to the market and our benchmarks?"</p>
+
+            <h4>Step-by-Step: Using Analytics</h4>
+            <div class="step-box">
+                <ol>
+                    <li>Click the <strong>Analytics</strong> tab in the Dashboard</li>
+                    <li>Wait 2-3 seconds for AI to generate market trends (first load only)</li>
+                    <li>Scroll through three main sections:
+                        <ul>
+                            <li><strong>Market Trends</strong>: AI-curated news for your dominant industry</li>
+                            <li><strong>Benchmark Summary</strong>: Your uploaded benchmark statistics</li>
+                            <li><strong>Benchmark Charts</strong>: Visual distribution of key metrics</li>
+                        </ul>
+                    </li>
+                    <li>Click on any chart to see detailed breakdowns</li>
+                </ol>
+            </div>
+
+            <h4>Understanding Market Trends</h4>
+            <ul>
+                <li>The AI identifies your most common industry (e.g., "SaaS", "Fintech")</li>
+                <li>It performs real-time Google searches for recent news</li>
+                <li>Results are summarized with key takeaways</li>
+                <li><strong>Refresh frequency:</strong> Updates every 6 hours automatically</li>
+            </ul>
+
+            <h3>3. Deals Tab - Command Center</h3>
+            <p>This is your primary workspace for managing all deals.</p>
+
+            <h4>Step-by-Step: Creating a New Deal</h4>
+            <div class="step-box">
+                <ol>
+                    <li>Click the <strong>+ New Deal</strong> button (top-right of Deals tab)</li>
+                    <li>A modal popup appears with a form</li>
+                    <li>Fill in the required field:
+                        <ul>
+                            <li><strong>Deal Name</strong> (Required): e.g., "Acme Inc. - Series A"</li>
+                        </ul>
+                    </li>
+                    <li>Optionally add:
+                        <ul>
+                            <li><strong>Contact Name</strong>: e.g., "Jane Doe"</li>
+                            <li><strong>Contact Email</strong>: e.g., "jane@acme.com"</li>
+                            <li><strong>Tags</strong>: Type and press Enter (e.g., "Hot Lead", "SaaS")</li>
+                        </ul>
+                    </li>
+                    <li>Click <strong>Create Deal</strong></li>
+                    <li>You're automatically redirected to the Deal Analysis Page</li>
+                    <li>The deal starts with status <code>1_AwaitingUpload</code></li>
+                </ol>
+            </div>
+
+            <h4>Using Filters</h4>
+            <div class="step-box">
+                <p><strong>Filter by Status:</strong></p>
+                <ol>
+                    <li>Locate the <strong>Status Filter</strong> dropdown above the table</li>
+                    <li>Click and select a status (e.g., <code>1_AwaitingUpload</code>)</li>
+                    <li>Table instantly filters to show only deals with that status</li>
+                    <li>Select <code>All</code> to clear the filter</li>
+                </ol>
+            </div>
+
+            <h4>Step-by-Step: Bulk Processing Deals</h4>
+            <div class="step-box">
+                <ol>
+                    <li>Check the checkbox next to each deal you want to process</li>
+                    <li>A bulk action bar appears at the top</li>
+                    <li>Click <strong>Process Selected</strong> or <strong>Analyze Selected</strong></li>
+                    <li>The system queues jobs and processes them in the background</li>
+                    <li>Refresh the page after a few minutes to see updated statuses</li>
+                </ol>
+            </div>
+        `,
+
+        pipeline: `
+            <h2>The 5-Stage Deal Pipeline</h2>
+            <p>Every deal follows a linear 5-stage workflow. The <code>Status</code> field tells you exactly where it is and what action to take next.</p>
+            
+            <div class="highlight-box">
+                <p><strong>🔄 Pipeline Flow:</strong> Create → Upload Documents → Process → Analyze → Review Results</p>
+            </div>
+
+            <h3>Stage 1: Create Deal</h3>
+            <p><strong>Status:</strong> Deal Created (not yet uploaded)</p>
+            <p><strong>Goal:</strong> Add a new investment opportunity to your pipeline</p>
+
+            <h4>Step-by-Step: Creating a Deal</h4>
+            <div class="step-box">
+                <ol>
+                    <li><strong>Navigate to Dashboard</strong>
+                        <ul>
+                            <li>Click "Dashboard" in the main navigation</li>
+                            <li>Go to the <strong>Deals</strong> tab</li>
+                        </ul>
+                    </li>
+                    <li><strong>Click "New Deal" Button</strong>
+                        <ul>
+                            <li>Located at top-right of the Deals table</li>
+                            <li>A modal form will appear</li>
+                        </ul>
+                    </li>
+                    <li><strong>Enter Deal Information</strong>
+                        <ul>
+                            <li><strong>Deal Name (Required):</strong> "Acme Inc. - Series A"</li>
+                            <li><strong>Contact Name (Optional):</strong> "Jane Doe, CEO"</li>
+                            <li><strong>Contact Email (Optional):</strong> "jane.doe@acme.com"</li>
+                            <li><strong>Tags (Optional):</strong> Type and press Enter</li>
+                        </ul>
+                    </li>
+                    <li><strong>Submit the Form</strong>
+                        <ul>
+                            <li>Click <strong>Create Deal</strong> button</li>
+                            <li>Status becomes <code>1_AwaitingUpload</code></li>
+                        </ul>
+                    </li>
+                    <li><strong>Automatic Redirect</strong>
+                        <ul>
+                            <li>You're taken to the Deal Analysis Page</li>
+                            <li>Ready for Stage 2</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+
+            <h3>Stage 2: Awaiting Upload</h3>
+            <p><strong>Status:</strong> <code>1_AwaitingUpload</code></p>
+            <p><strong>Goal:</strong> Upload all relevant documents for AI analysis</p>
+
+            <h4>Supported File Types</h4>
+            <ul>
+                <li><strong>Pitch Decks:</strong> .pdf, .pptx (PowerPoint)</li>
+                <li><strong>Financials:</strong> .xlsx (Excel), .csv</li>
+                <li><strong>Documents:</strong> .docx (Word), .txt</li>
+            </ul>
+
+            <h4>Step-by-Step: Uploading Documents</h4>
+            <div class="step-box">
+                <ol>
+                    <li><strong>Navigate to Deal Analysis Page</strong>
+                        <ul>
+                            <li>From Dashboard → Deals tab → Click the deal name</li>
+                        </ul>
+                    </li>
+                    <li><strong>Ensure Documents Tab is Selected</strong>
+                        <ul>
+                            <li>Click <strong>Documents</strong> if not already selected</li>
+                        </ul>
+                    </li>
+                    <li><strong>Upload Files</strong>
+                        <p><strong>Method A: Drag and Drop</strong></p>
+                        <ul>
+                            <li>Drag files from your computer into the upload area</li>
+                            <li>Release to upload</li>
+                        </ul>
+                        <p><strong>Method B: Click to Browse</strong></p>
+                        <ul>
+                            <li>Click <strong>Click to upload</strong> button</li>
+                            <li>Select files and click Open</li>
+                        </ul>
+                    </li>
+                    <li><strong>Monitor Upload Progress</strong>
+                        <ul>
+                            <li>Each file shows a progress bar</li>
+                            <li>Wait for "Upload Complete" message</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>⚠️ Important:</strong> Upload all relevant documents before proceeding to Stage 3.</p>
+            </div>
+
+            <h4>Managing Uploaded Documents</h4>
+            <div class="step-box">
+                <p><strong>To Preview:</strong> Click the eye icon next to the file</p>
+                <p><strong>To Delete:</strong> Click the trash icon → Confirm deletion</p>
+            </div>
+
+            <h3>Stage 3: Start Processing</h3>
+            <p><strong>Status:</strong> <code>2_Processing</code> → <code>3_ProcessingComplete</code></p>
+            <p><strong>Goal:</strong> Extract text and data from documents using AI/OCR</p>
+
+            <h4>Step-by-Step: Starting Processing</h4>
+            <div class="step-box">
+                <ol>
+                    <li>Verify all files are uploaded</li>
+                    <li>Locate <strong>Start Processing</strong> button (top-right)</li>
+                    <li>Click the button</li>
+                    <li>Status changes to <code>2_Processing</code></li>
+                    <li>Wait 1-3 minutes for completion</li>
+                    <li>Status updates to <code>3_ProcessingComplete</code></li>
+                </ol>
+            </div>
+
+            <h3>Stage 4: Run Analysis</h3>
+            <p><strong>Status:</strong> <code>4_Analyzing</code> → <code>5_Analyzed</code></p>
+            <p><strong>Goal:</strong> Generate comprehensive AI-powered report</p>
+
+            <h4>Step-by-Step: Running Analysis</h4>
+            <div class="step-box">
+                <ol>
+                    <li>Verify status is <code>3_ProcessingComplete</code></li>
+                    <li>Click <strong>Run Analysis</strong> button (top-right)</li>
+                    <li>Confirm in dialog if prompted</li>
+                    <li>Status changes to <code>4_Analyzing</code></li>
+                    <li>Wait 2-5 minutes for AI analysis</li>
+                    <li>Status becomes <code>5_Analyzed</code></li>
+                    <li>Page auto-switches to <strong>Analysis Results</strong> tab</li>
+                </ol>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>⚠️ Analysis Cost:</strong> Each analysis consumes AI credits. Use "Re-run Analysis" only when you've added new documents.</p>
+            </div>
+
+            <h3>Stage 5: Analyzed - Review Results</h3>
+            <p><strong>Status:</strong> <code>5_Analyzed</code></p>
+
+            <h4>Step-by-Step: Navigating the Report</h4>
+            <div class="step-box">
+                <ol>
+                    <li>Access Analysis Results tab</li>
+                    <li>Review three sub-tabs:
+                        <ul>
+                            <li><strong>Summary:</strong> Quick overview</li>
+                            <li><strong>Benchmark:</strong> Comparison to industry</li>
+                            <li><strong>Detailed:</strong> Comprehensive analysis</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+        `,
+
+        'analysis-page': `
+            <h2>Deal Analysis Page</h2>
+            <p>The Deal Analysis Page is the central hub for everything related to a single deal.</p>
+
+            <h3>Page Layout Overview</h3>
+            <ul>
+                <li><strong>Top Bar:</strong> Deal name, status badge, action buttons</li>
+                <li><strong>Main Tabs:</strong> Documents | Analysis Results</li>
+                <li><strong>Left Sidebar:</strong> Deal Contact card</li>
+                <li><strong>Right Sidebar:</strong> Analysis History</li>
+            </ul>
+
+            <h3>Step-by-Step: Accessing Deal Page</h3>
+            <div class="step-box">
+                <ol>
+                    <li>Go to <strong>Dashboard</strong></li>
+                    <li>Click <strong>Deals</strong> tab</li>
+                    <li>Click the deal name (blue hyperlink)</li>
+                </ol>
+            </div>
+
+            <h3>Documents Tab - File Management</h3>
+
+            <h4>Step-by-Step: Previewing a Document</h4>
+            <div class="step-box">
+                <ol>
+                    <li>In Documents tab, find the file</li>
+                    <li>Click the <strong>eye icon</strong> (Preview)</li>
+                    <li>Document opens in modal viewer</li>
+                    <li>Use zoom controls as needed</li>
+                    <li>Click X to close</li>
+                </ol>
+            </div>
+
+            <h4>Step-by-Step: Downloading a Document</h4>
+            <div class="step-box">
+                <ol>
+                    <li>Locate the file in Documents tab</li>
+                    <li>Click <strong>download icon</strong></li>
+                    <li>File downloads to your default location</li>
+                </ol>
+            </div>
+
+            <h4>Step-by-Step: Deleting a Document</h4>
+            <div class="step-box">
+                <ol>
+                    <li>Find file in Documents tab</li>
+                    <li>Click <strong>trash icon</strong></li>
+                    <li>Confirm deletion in dialog</li>
+                    <li>File is permanently removed</li>
+                </ol>
+            </div>
+
+            <h3>Analysis Results Tab</h3>
+
+            <h4>Report Sub-Tabs Explained</h4>
+            <div class="step-box">
+                <p><strong>1. Summary Sub-Tab</strong></p>
+                <ul>
+                    <li>Investment Memo (1-2 paragraph overview)</li>
+                    <li>AI Recommendation (Strong/Caution/Pass)</li>
+                    <li>Key Metrics (ARR, Growth, Margins)</li>
+                    <li>Top 3-5 Risks</li>
+                </ul>
+            </div>
+
+            <div class="step-box">
+                <p><strong>2. Benchmark Sub-Tab</strong></p>
+                <ul>
+                    <li>Comparison Table (Deal vs. Industry)</li>
+                    <li>Visual indicators (Green/Yellow/Red)</li>
+                    <li>Percentile rankings</li>
+                </ul>
+            </div>
+
+            <div class="step-box">
+                <p><strong>3. Detailed Sub-Tab</strong></p>
+                <ul>
+                    <li>Market Analysis (TAM/SAM/SOM)</li>
+                    <li>Financial Deep Dive</li>
+                    <li>Team Assessment</li>
+                    <li>SWOT Analysis</li>
+                    <li>Growth Strategy</li>
+                </ul>
+            </div>
+
+            <h3>Deal Contact Card - Quick Actions</h3>
+
+            <h4>Step-by-Step: Sending Email</h4>
+            <div class="step-box">
+                <ol>
+                    <li>Locate <strong>Deal Contact</strong> card (left sidebar)</li>
+                    <li>Click <strong>Send Email</strong> button</li>
+                    <li>Your email client opens with pre-filled details</li>
+                    <li>Compose and send message</li>
+                </ol>
+            </div>
+
+            <h4>Step-by-Step: Scheduling Meeting</h4>
+            <div class="step-box">
+                <ol>
+                    <li>Click <strong>Schedule Meeting</strong> button</li>
+                    <li>Google Calendar opens with pre-filled event</li>
+                    <li>Adjust date, time, duration</li>
+                    <li>Click Save to send invitation</li>
+                </ol>
+            </div>
+
+            <h3>Analysis History Sidebar</h3>
+
+            <h4>Step-by-Step: Viewing Historical Analysis</h4>
+            <div class="step-box">
+                <ol>
+                    <li>On Analysis Results tab, find right sidebar</li>
+                    <li>See list of past analyses with timestamps</li>
+                    <li>Click <strong>View</strong> on any entry</li>
+                    <li>That version loads in main area</li>
+                    <li>Click <strong>View Latest</strong> to return</li>
+                </ol>
+            </div>
+        `,
+
+        compare: `
+            <h2>Comparing Deals</h2>
+            <p>The Compare Deals feature helps you identify differences between multiple opportunities using AI insights.</p>
+
+            <h3>Prerequisites</h3>
+            <div class="warning-box">
+                <p><strong>⚠️ Important:</strong> You can only compare deals with status <code>5_Analyzed</code>.</p>
+            </div>
+
+            <h3>Step-by-Step: Comparing Deals</h3>
+            <div class="step-box">
+                <ol>
+                    <li><strong>Navigate to Compare Page</strong>
+                        <ul>
+                            <li>Click <strong>Compare Deals</strong> in navigation</li>
+                        </ul>
+                    </li>
+                    <li><strong>Select Deals</strong>
+                        <ul>
+                            <li>Click multi-select dropdown</li>
+                            <li>Click deal names to select (2-5 deals)</li>
+                            <li>Selected deals appear as tags</li>
+                            <li>Click X on tag to remove</li>
+                        </ul>
+                    </li>
+                    <li><strong>Generate Comparison</strong>
+                        <ul>
+                            <li>Click <strong>Compare</strong> button</li>
+                            <li>Wait 5-10 seconds for AI processing</li>
+                        </ul>
+                    </li>
+                    <li><strong>Review Report</strong>
+                        <ul>
+                            <li>AI Insights Card (top)</li>
+                            <li>Visual Chart Comparison</li>
+                            <li>Side-by-Side Detail Cards</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+
+            <h3>Understanding the Comparison Report</h3>
+
+            <h4>Section 1: AI Insights Card</h4>
+            <ul>
+                <li><strong>Relative Strengths:</strong> Which deal is strongest and why</li>
+                <li><strong>Comparative Risks:</strong> Deal-specific risk differences</li>
+                <li><strong>Key Metrics Summary:</strong> Quick comparison</li>
+                <li><strong>Final Recommendation:</strong> Which deal to prioritize</li>
+            </ul>
+
+            <h4>Section 2: Visual Charts</h4>
+            <div class="step-box">
+                <p>Charts display:</p>
+                <ul>
+                    <li>Annual Recurring Revenue (ARR)</li>
+                    <li>LTV / CAC Ratio</li>
+                    <li>Gross Margin %</li>
+                    <li>YoY Growth Rate %</li>
+                </ul>
+            </div>
+
+            <h4>Section 3: Side-by-Side Cards</h4>
+            <p>Vertical cards show qualitative data for easy comparison:</p>
+            <ul>
+                <li>Executive Summaries</li>
+                <li>Strengths and Opportunities</li>
+                <li>Risks and Weaknesses</li>
+                <li>Team Assessments</li>
+            </ul>
+
+            <h3>Step-by-Step: Analyzing Charts</h3>
+            <div class="step-box">
+                <ol>
+                    <li>Look for the tallest bars (best performance)</li>
+                    <li>Identify outliers (very high or low values)</li>
+                    <li>Compare against benchmark lines if shown</li>
+                    <li>Note deals that excel in multiple metrics</li>
+                    <li>Flag deals weak in critical areas</li>
+                </ol>
+            </div>
+
+            <div class="info-box">
+                <p><strong>💡 Pro Tip:</strong> Use comparison when you need to choose between 2-3 similar opportunities. More than 3 deals can be overwhelming.</p>
+            </div>
+        `,
+
+        'market-feed': `
+            <h2>Market Intelligence Feed</h2>
+            <p>Your automated research assistant that finds and summarizes relevant market news for your portfolio.</p>
+
+            <h3>How It Works</h3>
+            <ul>
+                <li>AI scans your analyzed deals to identify key industries</li>
+                <li>Performs targeted Google searches for latest news</li>
+                <li>Summarizes most relevant articles with key takeaways</li>
+                <li>Updates every 6 hours automatically</li>
+            </ul>
+
+            <h3>Step-by-Step: Using Market Feed</h3>
+            <div class="step-box">
+                <ol>
+                    <li><strong>Access the Feed</strong>
+                        <ul>
+                            <li>Click <strong>Market Feed</strong> in navigation</li>
+                        </ul>
+                    </li>
+                    <li><strong>View General Feed</strong>
+                        <ul>
+                            <li>Default view shows news for all industries in your portfolio</li>
+                            <li>Scroll through article cards</li>
+                            <li>Each card shows: headline, source, summary, date</li>
+                        </ul>
+                    </li>
+                    <li><strong>Filter by Deal (Optional)</strong>
+                        <ul>
+                            <li>Use dropdown at top to select specific deal</li>
+                            <li>Feed refreshes with hyper-specific news for that deal</li>
+                            <li>Focuses on deal's industry and competitors</li>
+                        </ul>
+                    </li>
+                    <li><strong>Read Articles</strong>
+                        <ul>
+                            <li>Click article card to expand full summary</li>
+                            <li>Click "Read Full Article" link to open source</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+
+            <h3>Understanding Article Cards</h3>
+            <div class="step-box">
+                <p>Each card contains:</p>
+                <ul>
+                    <li><strong>Headline:</strong> Article title</li>
+                    <li><strong>Source:</strong> Publication name (e.g., TechCrunch)</li>
+                    <li><strong>Published:</strong> Date of publication</li>
+                    <li><strong>AI Summary:</strong> 2-3 sentence overview</li>
+                    <li><strong>Key Takeaways:</strong> Bullet points of main insights</li>
+                    <li><strong>Relevance:</strong> Why this matters to your portfolio</li>
+                </ul>
+            </div>
+
+            <h3>Use Cases</h3>
+            <ul>
+                <li><strong>Morning Briefing:</strong> Check daily for industry updates</li>
+                <li><strong>Meeting Prep:</strong> Get latest news before founder calls</li>
+                <li><strong>Market Monitoring:</strong> Track macro trends affecting investments</li>
+                <li><strong>Competitive Intel:</strong> Stay informed on competitor moves</li>
+            </ul>
+
+            <div class="info-box">
+                <p><strong>💡 Pro Tip:</strong> Filter by deal before important meetings to get hyper-relevant talking points.</p>
+            </div>
+        `,
+
+        'chat-agent': `
+            <h2>Chat Agent</h2>
+            <p>Your conversational AI partner for querying data and getting insights.</p>
+
+            <h3>Two Operating Modes</h3>
+
+            <div class="step-box">
+                <p><strong>1. Data Query Mode (Internal Data)</strong></p>
+                <ul>
+                    <li>Ask questions about YOUR portfolio data</li>
+                    <li>AI writes and executes SQL queries</li>
+                    <li>Returns data from your database</li>
+                </ul>
+                <p><strong>Good Examples:</strong></p>
+                <ul>
+                    <li>"What is the ARR for Acme Inc?"</li>
+                    <li>"List all deals with Strong Candidate recommendation"</li>
+                    <li>"Show me deals with ARR over $1M"</li>
+                </ul>
+            </div>
+
+            <div class="step-box">
+                <p><strong>2. Insights Query Mode (External Data)</strong></p>
+                <ul>
+                    <li>Ask for general knowledge or market insights</li>
+                    <li>AI uses Google Search for real-time answers</li>
+                    <li>Returns current market information</li>
+                </ul>
+                <p><strong>Good Examples:</strong></p>
+                <ul>
+                    <li>"What are latest SaaS valuation trends in 2025?"</li>
+                    <li>"Explain the LTV/CAC ratio"</li>
+                    <li>"Who are main competitors to Lenskart in India?"</li>
+                </ul>
+            </div>
+
+            <h3>Step-by-Step: Using Chat Agent</h3>
+            <div class="step-box">
+                <ol>
+                    <li><strong>Open Chat</strong>
+                        <ul>
+                            <li>Click <strong>Chat Agent</strong> in navigation</li>
+                            <li>Or click floating chat icon (bottom-right)</li>
+                        </ul>
+                    </li>
+                    <li><strong>Type Your Question</strong>
+                        <ul>
+                            <li>Use natural language</li>
+                            <li>Be specific for better results</li>
+                            <li>Example: "What's the average ARR of my SaaS deals?"</li>
+                        </ul>
+                    </li>
+                    <li><strong>Select Query Type</strong>
+                        <ul>
+                            <li>Toggle between Data Query / Insights Query</li>
+                            <li>Or AI auto-detects based on your question</li>
+                        </ul>
+                    </li>
+                    <li><strong>Submit Question</strong>
+                        <ul>
+                            <li>Press Enter or click Send</li>
+                            <li>Wait 2-5 seconds for response</li>
+                        </ul>
+                    </li>
+                    <li><strong>Review Answer</strong>
+                        <ul>
+                            <li>Read AI response</li>
+                            <li>For data queries: See table of results</li>
+                            <li>For insights: See text explanation with sources</li>
+                        </ul>
+                    </li>
+                    <li><strong>Ask Follow-ups</strong>
+                        <ul>
+                            <li>Type additional questions</li>
+                            <li>AI maintains conversation context</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+
+            <h3>Tips for Better Results</h3>
+            <ul>
+                <li><strong>Be Specific:</strong> "What's the ARR for Acme Inc in Q4 2024?" vs. "What's the revenue?"</li>
+                <li><strong>Use Deal Names:</strong> Reference exact deal names from your dashboard</li>
+                <li><strong>Ask One Thing:</strong> Break complex questions into multiple simple ones</li>
+                <li><strong>Include Timeframes:</strong> Specify dates when relevant</li>
+            </ul>
+
+            <div class="warning-box">
+                <p><strong>⚠️ Verification:</strong> Always verify critical data points from original source documents.</p>
+            </div>
+        `,
+
+    admin: `
+        <h2>Admin Panel</h2>
+        <p>The Admin Panel is a restricted area, visible only to users with the <code>admin</code> or <code>benchmarking_admin</code> role. This is where you manage the app's core data and user permissions.</p>
+        
+        <h3>Access Requirements</h3>
+        <div class="warning-box">
+            <p><strong>⚠️ Admin Only:</strong> This page is only visible if your user account has admin privileges. Contact your system administrator if you need access.</p>
+        </div>
+
+        <h3>User Role Management</h3>
+        <p>Assign roles to different users. This controls who can access what, including this Admin Panel.</p>
+
+        <h4>Step-by-Step: Adding a New User</h4>
+        <div class="step-box">
+            <ol>
+                <li>Navigate to <strong>Admin Panel</strong>.</li>
+                <li>Click the <strong>User Management</strong> tab.</li>
+                <li>Click the <strong>+ Add User</strong> button.</li>
+                <li>Fill in the form:
+                    <ul>
+                        <li><strong>Email:</strong> The user's login email.</li>
+                        <li><strong>Role:</strong> Choose <code>user</code>, <code>admin</code>, or <code>benchmarking_admin</code>.</li>
+                    </ul>
+                </li>
+                <li>Click <strong>Save</strong> to grant access.</li>
+            </ol>
+        </div>
+
+        <h3>Benchmark Data Manager</h3>
+        <p>This is a critical feature. The data you add here is used in two places:</p>
+        <ol>
+            <li><strong>Deal Analysis Page:</strong> The AI uses this data to benchmark a <em>single deal</em> against its peers.</li>
+            <li><strong>Dashboard Analytics Tab:</strong> The charts and statistics on the Analytics tab are generated from this benchmark data.</li>
+        </ol>
+        <p>Adding high-quality, relevant benchmark data will significantly improve the accuracy and value of all AI-generated insights.</p>
+    `};
+
+    // Interactivity JS
+    (function () {
+      const navItems = Array.from(document.querySelectorAll('[data-section]'));
+      const searchInput = document.getElementById('manual-search');
+      const clearBtn = document.getElementById('clearSearch');
+      const manualContentEl = document.getElementById('manualContent');
+      const sectionHeader = document.getElementById('sectionHeader');
+      const toTopBtn = document.getElementById('toTopBtn');
+
+      function setActive(sectionKey) {
+        navItems.forEach(n => {
+          if (n.dataset.section === sectionKey) {
+            n.classList.add('active-nav');
+          } else {
+            n.classList.remove('active-nav');
+          }
+        });
+      }
+
+      function renderSection(key) {
+        if (!manualContentEl || !manualContent) return;
+        const html = manualContent[key] || '<p>Section not found.</p>';
+        const title = key.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+        
+        sectionHeader.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-3xl font-bold text-seal-700">${title}</h2>
+              <div class="mt-1 text-sm text-gray-500">Guidance & workflows for ${title}</div>
+            </div>
+            <div class="hidden md:flex items-center gap-3">
+              <span class="badge">SealDeal • v1</span>
+            </div>
+          </div>
+        `;
+        
+        manualContentEl.innerHTML = html;
+        manualContentEl.classList.remove('fade-in');
+        void manualContentEl.offsetWidth;
+        manualContentEl.classList.add('fade-in');
+        setActive(key);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function init() {
+        const defaultKey = 'welcome';
+        renderSection(defaultKey);
+
+        navItems.forEach(n => n.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          renderSection(n.dataset.section);
+        }));
+
+        searchInput.addEventListener('input', function () {
+          const q = searchInput.value.toLowerCase().trim();
+          navItems.forEach(n => {
+            const text = n.textContent.toLowerCase();
+            n.style.display = text.includes(q) ? 'flex' : 'none';
+          });
+        });
+
+        clearBtn.addEventListener('click', function () {
+          searchInput.value = '';
+          navItems.forEach(n => n.style.display = 'flex');
+          searchInput.focus();
+        });
+
+        window.addEventListener('scroll', function () {
+          if (window.scrollY > 300) {
+            toTopBtn.classList.remove('hidden');
+          } else {
+            toTopBtn.classList.add('hidden');
+          }
+        });
+        
+        toTopBtn.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

@@ -95,8 +95,9 @@ export default function DocumentManager({ dealId }: DocumentManagerProps) {
     accept: {
       'application/pdf': ['.pdf'],
       'application/vnd.openxmlformats-officedocument.presentationml.presentation': ['.pptx'],
-      'text/csv': ['.csv'],
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document': ['.docx'], // NEW
       'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'],
+      'text/csv': ['.csv'],
       'text/plain': ['.txt'],
     }
   });
@@ -120,7 +121,7 @@ export default function DocumentManager({ dealId }: DocumentManagerProps) {
             <p className="text-primary font-semibold text-lg">Drop the files here ...</p> :
             <p className="text-muted-foreground text-lg">Drag 'n' drop files here, or click to select</p>
           }
-          <p className="text-sm text-muted-foreground mt-2">Supported: PDF, PPTX, XLSX, CSV, TXT</p>
+          <p className="text-sm text-muted-foreground mt-2">Supported: PDF, PPTX, DOCX, XLSX, CSV, TXT</p>
         </div>
       </div>
 

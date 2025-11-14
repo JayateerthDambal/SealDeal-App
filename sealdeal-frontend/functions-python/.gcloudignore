@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+env/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+
+# Testing
+.pytest_cache/
+.coverage
+
+# Git
+.git/
+.gitignore
+
+# Logs
+*.log
+.DS_Store
+
+# Firebase
+firebase-debug*.log

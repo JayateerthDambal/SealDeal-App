@@ -1,29 +1,27 @@
 import tseslint from "typescript-eslint";
+import globals from "globals";
 
-/**
- * This is the modern, flat ESLint configuration file.
- * It replaces the need for older formats like .eslintrc.js.
- */
-export default [
+export default tseslint.config(
+  // Ignore compiled + deps
   {
-    // Ignore the compiled output and node_modules directories.
     ignores: ["lib/", "node_modules/"],
   },
-  
-  // Apply TypeScript-ESLint's recommended settings.
+
+  // Use recommended configs
   ...tseslint.configs.recommended,
-  
+
   {
-    // Further customize rules here.
-    rules: {
-      // It's good practice to turn off the base 'no-unused-vars'
-      // and use the more powerful TypeScript-aware version.
-      "no-unused-vars": "off",
-      "@typescript-eslint/no-unused-vars": ["warn", { "argsIgnorePattern": "^_" }],
-      
-      // Add other custom rules as needed.
-      "@typescript-eslint/no-explicit-any": "warn",
-      "quotes": ["error", "double"],
+    languageOptions: {
+      globals: {
+        ...globals.node,
+      },
     },
-  },
-];
+    rules: {
+      "no-unused-vars": "off",
+      "@typescript-eslint/no-unused-vars": ["warn", { argsIgnorePattern: "^_" }],
+      "@typescript-eslint/no-explicit-any": "warn",
+      quotes: ["warn", "double"],
+      indent: ["warn", 2],
+    },
+  }
+);

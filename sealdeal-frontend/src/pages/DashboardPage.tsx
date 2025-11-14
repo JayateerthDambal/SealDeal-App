@@ -1,16 +1,13 @@
 import { useState, useEffect, useMemo } from 'react';
-import { useAuth } from '../hooks/useAuth';
-import { db } from '../firebaseConfig';
-import { collection, query, where, onSnapshot, collectionGroup } from 'firebase/firestore';
-import { Deal, Analysis } from '../types';
-import DealsListView from '../components/deals/DealsListView';
-import DashboardHeader from '../components/dashboard/DashboardHeader';
-import DealsChart from '../components/dashboard/DealsChart';
-import { Loader2, Mic } from 'lucide-react';
-import { Input } from '../components/ui/Input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/Select';
-import { useToast } from '../hooks/use-toast';
-
+import { useAuth } from '@/hooks/useAuth';
+import { db } from '@/firebaseConfig';
+import { collection, query, where, onSnapshot, collectionGroup, QueryDocumentSnapshot, DocumentData } from 'firebase/firestore'; // Import Firestore types
+import { Deal, Analysis } from '@/types'; // Ensure these import UPDATED types
+import { Loader2, LayoutDashboard, BarChart2, FolderKanban, Mic } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
+import DashboardOverview from '@/components/dashboard/DashboardOverview';
+import DashboardAnalytics from '@/components/dashboard/DashboardAnalytics';
+import DealsView from '@/components/dashboard/DealsView';
 
 export default function DashboardPage() {
   const { user } = useAuth();
@@ -18,10 +15,8 @@ export default function DashboardPage() {
   const [deals, setDeals] = useState<Deal[]>([]);
   const [analyses, setAnalyses] = useState<Analysis[]>([]);
   const [loading, setLoading] = useState(true);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [statusFilter, setStatusFilter] = useState('all');
+  const [activeTab, setActiveTab] = useState<'overview' | 'analytics' | 'deals'>('overview');
 
-  // New: Effect for "Coming Soon" toast
   useEffect(() => {
     const hasSeenToast = sessionStorage.getItem('hasSeenFeatureToast');
     if (!hasSeenToast) {
@@ -43,101 +38,118 @@ export default function DashboardPage() {
     }
   }, [toast]);
 
-
   useEffect(() => {
     if (!user) return;
+    setLoading(true); // Set loading true when starting fetch
 
-    // Fetch deals
     const dealsQuery = query(collection(db, 'deals'), where('ownerId', '==', user.uid));
     const unsubscribeDeals = onSnapshot(dealsQuery, (snapshot) => {
-      const dealsData = snapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data(),
-        createdAt: doc.data().createdAt.toDate(),
-      } as Deal));
+      const dealsData = snapshot.docs.map(doc => {
+          const data = doc.data();
+          // Safely convert timestamp
+          const createdAt = data.createdAt?.toDate ? data.createdAt.toDate() : new Date();
+          return { id: doc.id, ...data, createdAt } as Deal;
+      });
       setDeals(dealsData);
-      setLoading(false);
+      // Only set loading false if both listeners have potentially run
+      // A more robust approach might use Promise.all if fetching once
+    }, (error) => {
+        console.error("Error fetching deals:", error);
+        toast({ variant: "destructive", title: "Error", description: "Could not load deals." });
+        setLoading(false);
     });
 
-    // Fetch all analyses for the user
+    // FIX: Fetch analysis data correctly, ensuring all fields are included for the type cast
     const analysesQuery = query(collectionGroup(db, 'analysis'), where('createdBy', '==', user.uid));
     const unsubscribeAnalyses = onSnapshot(analysesQuery, (snapshot) => {
-        const analysesData = snapshot.docs.map(doc => {
-            const data = doc.data();
-            return {
-                ...data,
-                id: doc.id,
-                analyzedAt: data.analyzedAt.toDate(),
-            } as Analysis;
-        });
-        setAnalyses(analysesData);
+      const analysesData = snapshot.docs.map((doc: QueryDocumentSnapshot<DocumentData>) => {
+          const data = doc.data();
+           // Safely convert timestamp
+          const analyzedAt = data.analyzedAt?.toDate ? data.analyzedAt.toDate() : new Date();
+          // Perform a more robust cast or mapping
+          // Ensure the data structure fetched matches the Analysis type
+          return {
+              id: doc.id, // Add id if needed, though it might not be in the Firestore data itself
+              dealId: data.dealId,
+              analyzedAt: analyzedAt,
+              sourceFiles: data.sourceFiles || [],
+              metrics: data.metrics || {}, // Provide defaults if necessary
+              swot_analysis: data.swot_analysis || {},
+              risk_flags: data.risk_flags || [],
+              benchmarking_summary: data.benchmarking_summary || "",
+              benchmarking_details: data.benchmarking_details || {},
+              investment_memo: data.investment_memo || {},
+              historical_metrics: data.historical_metrics || [],
+              valuation_projection: data.valuation_projection || {},
+              consistency_notes: data.consistency_notes || "",
+              version: data.version,
+              analysisMethod: data.analysisMethod,
+              createdBy: data.createdBy,
+          } as Analysis; // Cast after ensuring structure
+      });
+      setAnalyses(analysesData);
+      setLoading(false); // Set loading false after analyses are fetched
+    }, (error) => {
+        console.error("Error fetching analyses:", error);
+        toast({ variant: "destructive", title: "Error", description: "Could not load analyses." });
+        setLoading(false);
     });
 
     return () => {
       unsubscribeDeals();
       unsubscribeAnalyses();
     };
-  }, [user]);
-
+  }, [user, toast]); // Added toast to dependency array
+  
+  // Enriched analyses remains the same, assuming Analysis type is correct now
   const enrichedAnalyses = useMemo(() => {
     return analyses.map(analysis => {
       const deal = deals.find(d => d.id === analysis.dealId);
-      return {
-        ...analysis,
-        dealName: deal ? deal.dealName : 'Unknown Deal'
-      };
+      return { ...analysis, dealName: deal ? deal.dealName : 'Unknown Deal' };
     });
   }, [analyses, deals]);
-
-  const filteredDeals = deals.filter(deal => {
-      const matchesSearch = deal.dealName.toLowerCase().includes(searchTerm.toLowerCase());
-      const matchesStatus = statusFilter === 'all' || deal.status === statusFilter;
-      return matchesSearch && matchesStatus;
-  });
 
   if (loading) {
     return <div className="flex h-screen -mt-20 w-full items-center justify-center"><Loader2 className="h-12 w-12 animate-spin text-primary" /></div>;
   }
 
-  return (
-    <div className="space-y-8">
-      <div>
-          <h1 className="text-4xl font-bold tracking-tight text-primary">Dashboard</h1>
-          <p className="text-muted-foreground mt-2 text-lg">Welcome back, {user?.email || 'Analyst'}. Here's your portfolio overview.</p>
-      </div>
-      
-      <DashboardHeader analyses={enrichedAnalyses} />
-      
-      <DealsChart analyses={enrichedAnalyses} />
+  const renderTabContent = () => {
+    switch (activeTab) {
+      case 'analytics':
+        return <DashboardAnalytics analyses={enrichedAnalyses} />;
+      case 'deals':
+        return <DealsView deals={deals} />;
+      case 'overview':
+      default:
+        return <DashboardOverview deals={deals} analyses={enrichedAnalyses} />;
+    }
+  };
 
-      {/* Deals Section with Filters */}
-      <div className="space-y-4">
-        <div className="flex flex-col md:flex-row gap-4 justify-between items-center">
-            <h2 className="text-3xl font-bold tracking-tight">Your Deals</h2>
-            <div className="flex gap-2 w-full md:w-auto">
-                <Input 
-                    placeholder="Search deals..." 
-                    className="w-full md:w-64"
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
-                />
-                <Select value={statusFilter} onValueChange={setStatusFilter}>
-                    <SelectTrigger className="w-[180px]">
-                        <SelectValue placeholder="Filter by status" />
-                    </SelectTrigger>
-                    <SelectContent>
-                        <SelectItem value="all">All Statuses</SelectItem>
-                        <SelectItem value="1_AwaitingUpload">Awaiting Upload</SelectItem>
-                        <SelectItem value="2_Processing">Processing</SelectItem>
-                        <SelectItem value="4_Analyzed">Analyzed</SelectItem>
-                        <SelectItem value="Error_Analysis_Failed">Error</SelectItem>
-                    </SelectContent>
-                </Select>
-            </div>
-        </div>
-        <DealsListView deals={filteredDeals} />
+  return (
+    // FIX: Reduced padding e.g., from p-4 md:p-6 lg:p-8 to p-4 md:p-5
+    <div className="space-y-6 p-4 md:p-5 max-w-7xl mx-auto">
+      <div>
+          <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-primary">Investment Dashboard</h1>
+          <p className="text-muted-foreground mt-2 text-lg">Welcome back, {user?.email?.split('@')[0] || 'Analyst'}. Here's your portfolio intelligence overview.</p>
       </div>
+      
+      {/* Tab Navigation */}
+      <div className="border-b border-primary/10">
+        <nav className="-mb-px flex space-x-8 overflow-x-auto" aria-label="Tabs">
+          <button onClick={() => setActiveTab('overview')} className={`whitespace-nowrap flex items-center py-4 px-1 border-b-2 font-medium text-sm transition-colors duration-200 ${activeTab === 'overview' ? 'border-primary text-primary' : 'border-transparent text-muted-foreground hover:text-primary hover:border-primary/30'}`}>
+            <LayoutDashboard className="mr-2 h-5 w-5"/> Overview
+          </button>
+          <button onClick={() => setActiveTab('analytics')} className={`whitespace-nowrap flex items-center py-4 px-1 border-b-2 font-medium text-sm transition-colors duration-200 ${activeTab === 'analytics' ? 'border-primary text-primary' : 'border-transparent text-muted-foreground hover:text-primary hover:border-primary/30'}`}>
+            <BarChart2 className="mr-2 h-5 w-5"/> Analytics
+          </button>
+           <button onClick={() => setActiveTab('deals')} className={`whitespace-nowrap flex items-center py-4 px-1 border-b-2 font-medium text-sm transition-colors duration-200 ${activeTab === 'deals' ? 'border-primary text-primary' : 'border-transparent text-muted-foreground hover:text-primary hover:border-primary/30'}`}>
+            <FolderKanban className="mr-2 h-5 w-5"/> Deals
+          </button>
+        </nav>
+      </div>
+
+      {/* Render Active Tab Content */}
+      <div>{renderTabContent()}</div>
     </div>
   );
 }
-

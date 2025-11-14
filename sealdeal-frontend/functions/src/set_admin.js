@@ -30,14 +30,14 @@ try {
       process.exit(1);
     });
 } catch (error) {
-    // CORRECTED: Removed the TypeScript-specific 'as Error' type assertion.
-    // The 'message' property can be accessed directly on the error object.
-    console.error("❌ Initialization Error:", error.message);
-    console.log("--------------------------------------------------------------------");
-    console.log("❗️ Common Fixes:");
-    console.log("1. Make sure the path to your 'firebaseauthsakey.json' is correct.");
-    console.log("2. Ensure the JSON file was downloaded correctly from Firebase.");
-    console.log("--------------------------------------------------------------------");
-    process.exit(1);
+  // CORRECTED: Removed the TypeScript-specific 'as Error' type assertion.
+  // The 'message' property can be accessed directly on the error object.
+  console.error("❌ Initialization Error:", error.message);
+  console.log("--------------------------------------------------------------------");
+  console.log("❗️ Common Fixes:");
+  console.log("1. Make sure the path to your 'firebaseauthsakey.json' is correct.");
+  console.log("2. Ensure the JSON file was downloaded correctly from Firebase.");
+  console.log("--------------------------------------------------------------------");
+  process.exit(1);
 }
 

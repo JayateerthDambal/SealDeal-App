@@ -135,4 +135,3 @@ export default function ChatWindow({ isMaximized, onToggleMaximize }: ChatWindow
     </Card>
   );
 }
-

@@ -9,7 +9,6 @@ import {
   TooltipTrigger,
 } from '@/components/ui/Tooltip';
 
-
 export default function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [isMaximized, setIsMaximized] = useState(false);
@@ -19,26 +18,25 @@ export default function ChatWidget() {
       {/* The floating button */}
       <div className="fixed bottom-6 right-6 z-50">
         <TooltipProvider>
-            <Tooltip>
-                <TooltipTrigger asChild>
-                    <button
-                      onClick={() => setIsOpen(!isOpen)}
-                      // Removed animate-pulse and hover:animate-none
-                      className="h-24 w-24 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-2xl hover:scale-110 transition-transform duration-200 flex items-center justify-center"
-                      aria-label="Toggle Chat"
-                    >
-                      {isOpen ? (
-                        <X className="h-12 w-12" />
-                      ) : (
-                        // Increased icon size within the button
-                        <img src={agenticonWhite} alt="Agent Seal" className="h-20 w-20" />
-                      )}
-                    </button>
-                </TooltipTrigger>
-                <TooltipContent side="left" className="mb-2">
-                    <p>Chat with Agent Seal</p>
-                </TooltipContent>
-            </Tooltip>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <button
+                onClick={() => setIsOpen(!isOpen)}
+                className="h-24 w-24 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-2xl hover:scale-110 transition-transform duration-200 flex items-center justify-center"
+                aria-label="Toggle Chat"
+              >
+                {/* ✅ FIX: Keep conditional INSIDE button, just keep it simple */}
+                {isOpen ? (
+                  <X className="h-12 w-12" />
+                ) : (
+                  <img src={agenticonWhite} alt="Agent Seal" className="h-20 w-20" />
+                )}
+              </button>
+            </TooltipTrigger>
+            <TooltipContent side="left" className="mb-2">
+              <p>Chat with Agent Seal</p>
+            </TooltipContent>
+          </Tooltip>
         </TooltipProvider>
       </div>
 
@@ -53,13 +51,12 @@ export default function ChatWidget() {
         `}
       >
         {isOpen && (
-            <ChatWindow
-                isMaximized={isMaximized}
-                onToggleMaximize={() => setIsMaximized(!isMaximized)}
-            />
+          <ChatWindow
+            isMaximized={isMaximized}
+            onToggleMaximize={() => setIsMaximized(!isMaximized)}
+          />
         )}
       </div>
     </>
   );
 }
-

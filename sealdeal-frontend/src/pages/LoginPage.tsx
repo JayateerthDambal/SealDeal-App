@@ -1,4 +1,4 @@
-import { useState, FormEvent, ChangeEvent } from 'react';
+import { useState, FormEvent, ChangeEvent, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   signInWithEmailAndPassword,
@@ -7,8 +7,8 @@ import {
   GoogleAuthProvider,
   User,
 } from 'firebase/auth';
-import { auth } from '../firebaseConfig';
-import { Button } from '../components/ui/Button';
+import { auth } from '@/firebaseConfig';
+import { Button } from '@/components/ui/Button';
 import {
   Card,
   CardContent,
@@ -16,10 +16,11 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from '../components/ui/Card';
-import { Input } from '../components/ui/Input';
-import { useToast } from '../hooks/use-toast';
-import { Chrome } from 'lucide-react';
+} from '@/components/ui/Card';
+import { Input } from '@/components/ui/Input';
+import { useToast } from '@/hooks/use-toast';
+import { Chrome, Loader2 } from 'lucide-react';
+import { useAuth } from '@/hooks/useAuth'; // 1. Import the useAuth hook
 
 export default function LoginPage() {
   const [isSignUp, setIsSignUp] = useState(false);
@@ -31,10 +32,24 @@ export default function LoginPage() {
 
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { user, isLoading: isAuthLoading } = useAuth(); // 2. Get the auth status
+
+  // 3. Add this useEffect to check auth status on page load
+  useEffect(() => {
+    // Don't do anything while auth is still loading
+    if (isAuthLoading) {
+      return;
+    }
+    // If auth is loaded and the user *exists*, redirect to the app
+    if (user) {
+      navigate('/app/dashboard', { replace: true });
+    }
+  }, [user, isAuthLoading, navigate]);
 
   const handleAuthSuccess = (user: User) => {
     console.log('Authentication successful:', user);
-    navigate('/dashboard');
+    // This redirect is for *after* a user fills out the form
+    navigate('/app/dashboard');
   };
 
   const handleAuthError = (error: any) => {
@@ -89,7 +104,17 @@ export default function LoginPage() {
     setIsGoogleLoading(false);
   };
 
+  // 4. Show a loading spinner while checking auth status
+  // This prevents the login form from "flashing" on screen if the user is already logged in
+  if (isAuthLoading || user) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background">
+        <Loader2 className="h-12 w-12 animate-spin text-primary" />
+      </div>
+    );
+  }
 
+  // 5. Only show the login form if auth is loaded and there is NO user
   return (
     <div className="flex min-h-screen items-center justify-center bg-gradient-radial from-background to-background/90 p-4">
       <Card className="w-full max-w-md bg-card/80 backdrop-blur-sm border-primary/10">
@@ -129,7 +154,8 @@ export default function LoginPage() {
                 disabled={isLoading || isGoogleLoading}
               />
             )}
-            <Button type="submit" className="w-full" isLoading={isLoading} disabled={isLoading || isGoogleLoading}>
+            <Button type="submit" className="w-full" disabled={isLoading || isGoogleLoading}>
+              {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               {isSignUp ? 'Sign Up' : 'Sign In'}
             </Button>
           </form>
@@ -141,8 +167,9 @@ export default function LoginPage() {
               <span className="bg-card px-2 text-muted-foreground">Or continue with</span>
             </div>
           </div>
-           <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} isLoading={isGoogleLoading} disabled={isLoading || isGoogleLoading}>
-              <Chrome className="mr-2 h-4 w-4" />
+            <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={isLoading || isGoogleLoading}>
+              {isGoogleLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {!isGoogleLoading && <Chrome className="mr-2 h-4 w-4" />}
               Google
             </Button>
         </CardContent>
